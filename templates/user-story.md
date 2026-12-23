@@ -11,19 +11,20 @@
 **Value:** why this matters to the user or the business, in one line.
 
 ### Acceptance criteria
-Each criterion must be verifiable by a test.
+Imagine you are receiving the finished product: what do you check first? Each criterion must be verifiable by a test, and the story is not done until all of them are validated.
 
-1. **Given** [context] **when** [action] **then** [observable result].
-2. **Given** ... **when** ... **then** ...
-3. **Given** ... **when** ... **then** ...
+1. **AC1:** **Given** [precondition] **when** [action] **then** [observable result].
+2. **AC2** (rejection or limit): **Given** ... **when** ... **then** ...
+3. **AC3** (failure): **Given** ... **when** ... **then** ...
 
 ### Edge cases
-- [What can go wrong: invalid state, duplicates, offline, permissions, time zones...]
+- [What can go wrong: invalid state, duplicates, offline, permissions, time zones...] → covered by AC?
 
 ### Details
 | | |
 |---|---|
 | Touches the database | yes / no (which tables or access policies) |
+| Epic | KEY-?? or none |
 | Dependencies | [stories that must come first] |
 | Size | S / M / L (L must be split) |
 | Suggested branch | `feature/KEY-??-short-description` |
@@ -34,7 +35,7 @@ Each criterion must be verifiable by a test.
 ---
 
 **Definition of ready**
-- [ ] Clear value and user role
+- [ ] Clear value and a single user role
 - [ ] 3 to 6 testable acceptance criteria
 - [ ] Edge cases listed
 - [ ] Size S or M

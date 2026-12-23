@@ -5,7 +5,15 @@ All notable changes to this project are documented here. The format follows [Kee
 ## [Unreleased]
 
 ### Added
+- **`product-backlog` covers the whole backlog:** epics, tasks, subtasks and spikes besides stories. It maps rules and examples before writing, says how to split a story, fixes what fails its own check and ends with a table ready for Jira.
+- **`jira-publish` skill:** creates the approved items in Jira through the Atlassian MCP server, after showing the plan and waiting for a yes.
+- **Templates** for epics and for tasks, subtasks and spikes.
+- **Docs:** [how the agent writes, with its sources](docs/backlog-method.md) and [how to connect Jira](docs/jira.md).
 - **Credits** to Alfredo Hernández, whose `my-config` the original agents are adapted from, and his copyright notice in `LICENSE` as the MIT License requires.
+
+### Changed
+- **`acceptance-criteria`** starts by imagining you receive the finished product, checks the exact limit of every rule and says when Given / When / Then does not fit.
+- `product-backlog` can read Jira, if connected, to avoid duplicates. It never writes to it.
 
 ## [1.0.0] — 2026-11-18
 
