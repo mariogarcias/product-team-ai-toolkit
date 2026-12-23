@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="assets/banner.svg" alt="Product Team AI Toolkit: 11 agents and 2 skills for Product Owners, QA and Developers" width="100%">
+<img src="assets/banner.svg" alt="Product Team AI Toolkit: 11 agents and 3 skills for Product Owners, QA and Developers" width="100%">
 
 **AI agents and skills for the whole product team.** Developers, QA and Product Owners each get Claude Code tools for their part of the job, and they hand work to each other from idea to release. Battle-tested on a real iOS app.
 
@@ -20,7 +20,7 @@
 
 | If you are a… | Use it to… | Start with |
 |---|---|---|
-| **Product Owner / Product Manager** | Turn ideas into stories with testable acceptance criteria, prioritize the backlog, plan sprints and write release notes users understand | `product-backlog`, `release-notes`, the `acceptance-criteria` skill |
+| **Product Owner / Product Manager** | Turn ideas into epics, stories with testable acceptance criteria and tasks, publish them to Jira, prioritize the backlog, plan sprints and write release notes users understand | `product-backlog`, `release-notes`, the `acceptance-criteria` and `jira-publish` skills |
 | **QA** | Turn acceptance criteria into test plans with traceability, decide what to automate, file reproducible bugs and run release regressions | `qa-test-plan`, `code-review`, the `bug-report` skill |
 | **Developer** | Build features test-first, design test doubles, get a prioritized review, and write commits and PR descriptions | `feature-tdd`, `create-unittest`, `test-doubles`, `pr-description` |
 
@@ -45,8 +45,8 @@ It is how I take a product from idea to production with AI, packaged so anyone c
 
 - **11 Claude Code agents** covering the whole cycle: product, QA, TDD, testing, design patterns, code review, documentation, Git and releases.
 - **Project-agnostic by design.** The agents read everything project-specific (product, user roles, domain risks, commands, conventions) from your `CLAUDE.md`. Swap that file and they work on your app.
-- **2 skills** that Claude uses on its own when it needs them: testable acceptance criteria and reproducible bug reports.
-- **Product and QA templates** for user stories, test plans and bug reports, ready to copy into your tracker.
+- **3 skills** that Claude uses on its own when it needs them: testable acceptance criteria, reproducible bug reports and publishing to Jira.
+- **Product and QA templates** for epics, user stories, tasks, test plans and bug reports, ready to copy into your tracker.
 - **A real example.** [`examples/marito-detailing/CLAUDE.md`](examples/marito-detailing/CLAUDE.md) is the context I use for **Marito Detailing**, my iOS app for booking at-home car detailing. Read the [case study](docs/case-study-marito-detailing.md) to see the product and quality decisions behind it.
 
 ## The flow
@@ -75,7 +75,7 @@ flowchart LR
 
 | Stage | Agent | What it does |
 |---|---|---|
-| Product | [`product-backlog`](agents/product-backlog.md) | Grooms the backlog, writes stories with acceptance criteria, splits large ones and plans sprints |
+| Product | [`product-backlog`](agents/product-backlog.md) | Writes epics, stories with acceptance criteria, tasks and spikes, splits large stories, grooms the backlog and plans sprints ([method](docs/backlog-method.md), [example](examples/marito-detailing/backlog-example.md)) |
 | QA | [`qa-test-plan`](agents/qa-test-plan.md) | Turns acceptance criteria into test cases, decides what to automate and builds the release checklist |
 | Development | [`feature-tdd`](agents/feature-tdd.md) | Builds a complete feature with TDD (red, green, refactor) and takes it through review |
 | Testing | [`create-unittest`](agents/create-unittest.md) | Writes and adjusts unit tests with XCTest |
@@ -95,6 +95,7 @@ Agents are teammates you call for a whole job. Skills are short recipes Claude p
 |---|---|
 | [`acceptance-criteria`](skills/acceptance-criteria/SKILL.md) | A story or ticket needs acceptance criteria, or you ask whether one is ready. Writes Given / When / Then criteria and turns vague words into measurable ones |
 | [`bug-report`](skills/bug-report/SKILL.md) | Something is broken, an error is pasted, or you ask to file a bug. Produces a report with severity, environment and exact steps to reproduce |
+| [`jira-publish`](skills/jira-publish/SKILL.md) | You ask to create or update the approved items in Jira. Shows the plan, waits for your yes and creates them with their parents and links ([setup](docs/jira.md)) |
 
 ### By specialty
 
@@ -129,7 +130,7 @@ On Claude Code versions older than 2.1.275, add the marketplace first and then i
 /plugin install product-team-ai-toolkit@mariogarcias
 ```
 
-You get all 11 agents and both skills, and future updates with `/plugin update`. Plugin agents are namespaced, so they show up as `product-team-ai-toolkit:qa-test-plan` and so on.
+You get all 11 agents and all 3 skills, and future updates with `/plugin update`. Plugin agents are namespaced, so they show up as `product-team-ai-toolkit:qa-test-plan` and so on.
 
 ### Install by copying the files
 
@@ -175,6 +176,8 @@ Inside a session, `/agents` lists the agents Claude Code recognizes. Examples:
 
 ```text
 > use product-backlog to write the story "the customer can reschedule an appointment"
+> use product-backlog to create the epic "customers manage their appointments", with its stories and tasks
+> publish those stories to Jira
 > use qa-test-plan to build the test plan for that story
 > use code-review to review the current branch before the PR
 > use release-notes for the notes between v1.2.0 and main
@@ -182,9 +185,10 @@ Inside a session, `/agents` lists the agents Claude Code recognizes. Examples:
 
 ## Roadmap
 
-- [x] 11 agents and 2 skills, packaged as a Claude Code plugin
+- [x] 11 agents and 3 skills, packaged as a Claude Code plugin
 - [x] Project-agnostic context through `CLAUDE.md`
 - [x] CI that validates every agent and skill
+- [x] Epics, stories and tasks published to Jira through MCP
 - [ ] `prd-writer` agent: from a problem statement to a one-page PRD with success metrics
 - [ ] `accessibility-audit` agent: VoiceOver, Dynamic Type and contrast checks against WCAG
 - [ ] `regression-plan` skill: pick the regression suite for a release from the diff
@@ -194,7 +198,9 @@ Inside a session, `/agents` lists the agents Claude Code recognizes. Examples:
 
 | Template | What it is for |
 |---|---|
+| [Epic](templates/epic.md) | Problem, outcome, success measure, scope and story map |
 | [User story](templates/user-story.md) | Story with Given / When / Then acceptance criteria, edge cases and a definition of ready |
+| [Task, subtask and spike](templates/task.md) | Technical work with a done-when list, the steps of a story, and time-boxed research |
 | [Test plan](templates/test-plan.md) | Traceability matrix, test cases with priority and automation decision, exit checklist |
 | [Bug report](templates/bug-report.md) | Severity scale, environment, steps to reproduce, expected vs. actual result |
 
@@ -216,16 +222,19 @@ product-team-ai-toolkit/
 ├── config/
 │   └── aliases.zsh           # Git and Claude Code aliases
 ├── docs/
+│   ├── backlog-method.md     # how product-backlog writes, with sources
 │   ├── case-study-marito-detailing.md
-│   └── dotfiles.md           # my macOS setup and aliases
+│   ├── dotfiles.md           # my macOS setup and aliases
+│   └── jira.md               # connect the toolkit to Jira
 ├── examples/
 │   └── marito-detailing/
 │       ├── CLAUDE.md         # example project context
+│       ├── backlog-example.md # an epic with stories, tasks and Jira table
 │       └── walkthrough.md    # one feature, idea to release
 ├── scripts/
 │   └── validate.py           # used by CI
-├── skills/                   # the 2 skills
-└── templates/                # user story, test plan, bug report
+├── skills/                   # the 3 skills
+└── templates/                # epic, user story, task, test plan, bug report
 ```
 
 ## About me
@@ -248,7 +257,7 @@ Found an agent useful? Leave a ⭐ or tell me about it on LinkedIn.
 
 This toolkit started from [Alfredo Hernández](https://github.com/AlfredoHernandez)'s [my-config](https://github.com/AlfredoHernandez/my-config), released under the MIT License. Eight agents are adapted from his: `code-review`, `design-patterns`, `feature-tdd` (from `swift-tdd-architect`), `test-doubles` (from `swift-test-doubles-architect`), `swift-docs`, `git-commit-messages`, `pr-description` and `release-notes`. The repo layout (`Brewfile`, `config/aliases.zsh`, `install.sh`) follows his too.
 
-My work on top of his: the Product and QA agents (`product-backlog`, `qa-test-plan`), `create-unittest`, both skills, the templates, the plugin packaging, the project-agnostic `CLAUDE.md` context, the CI validator, the case study and the walkthrough. Thank you, Alfredo.
+My work on top of his: the Product and QA agents (`product-backlog`, `qa-test-plan`), `create-unittest`, the skills, the templates, the plugin packaging, the project-agnostic `CLAUDE.md` context, the CI validator, the case study and the walkthrough. Thank you, Alfredo.
 
 ## License
 
